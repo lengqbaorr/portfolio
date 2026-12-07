@@ -1,0 +1,11 @@
+{
+  "name": "quocbao-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/contact.test.js"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.1"
+  }
+}

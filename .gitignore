@@ -1,0 +1,12 @@
+node_modules/
+.vercel/
+.env*
+.shots/
+
+# private / reference files that are not part of the site
+/*.pdf
+/port1.jpg
+/colortheme.jpg
+/portrait.jpg
+/Gemini_Generated_Image_*.png
+/axel_morgan_creative_director_portfolio.html
