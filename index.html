@@ -1445,6 +1445,28 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
+    // Awards: centre the heading + cards block in the space under the sticky header (falls back to top-aligned if taller)
+    function scrollToAwards(smooth) {
+      const head = document.getElementById('awards');
+      const grid = head && head.nextElementSibling;
+      if (!grid) return;
+      const top = head.getBoundingClientRect().top + window.scrollY;
+      // offset* ignores the cards' reveal transform, so the block is measured at its final position
+      const blockH = grid.offsetTop + grid.offsetHeight - head.offsetTop;
+      const headerH = siteHeader.offsetHeight;
+      const avail = window.innerHeight - headerH;
+      const offset = blockH < avail ? (avail - blockH) / 2 : 24;
+      window.scrollTo({ top: Math.max(0, top - headerH - offset), behavior: smooth ? 'smooth' : 'auto' });
+    }
+    document.querySelectorAll('a[href="#awards"]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        history.pushState(null, '', '#awards');
+        scrollToAwards(true);
+      })
+    );
+    if (location.hash === '#awards') window.addEventListener('load', () => scrollToAwards(false));
+
     // 3. Case Study Modal Data & Handlers
     const caseStudies = [
       {
